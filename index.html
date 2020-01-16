@@ -115,10 +115,16 @@
               <span>choose {{group.allowedChoices}}</span>
             </h3>
             <ul class="rounded border border-gray-400">
-              <li v-for="(choice, index) of group.choices" class="border-gray-400 p-2" :class="{'border-t':index>0}">
+              <li
+                v-for="(choice, index) of group.choices"
+                class="border-gray-400 p-2"
+                :class="{'border-t':index>0}"
+              >
                 <h4 class="flex">
                   <strong class="mr-auto">{{choice.title}}</strong>
-                  <span class="text-gray-500 whitespace-no-wrap">{{choice.availability}} left</span>
+                  <span class="text-gray-600 whitespace-no-wrap"
+                    >{{choice.availability}} left</span
+                  >
                 </h4>
                 <p v-if="choice.info">
                   <i>{{choice.info}}</i>
@@ -133,13 +139,19 @@
                       v-for="customizationChoice of customization.choices"
                     >
                       <div>
-                        <label>
+                        <label class="flex">
                           <input
+                            class="flex-none"
                             type="radio"
                             :name="customization.title"
                             :value="customizationChoice.title"
                           />
-                          {{customizationChoice.title}}
+                          <span>
+                            {{customizationChoice.title}}
+                            <span class="text-sm text-gray-600 block" v-if="customizationChoice.info"
+                              >{{customizationChoice.info}}</span
+                            >
+                          </span>
                         </label>
                       </div>
                     </template>

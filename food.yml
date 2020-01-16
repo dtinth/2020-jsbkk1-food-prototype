@@ -17,14 +17,14 @@ groups:
         availability: 42
         info: |
           Thai-style pasta, comfort food restaurant.
-          Available menus: Spaghetti (Chicken Kra Pao, Chicken with Chilli Paste, Chicken Green Curry).
+          Available menus: Spaghetti (Chicken Kra Pao, Chicken with Chilli Paste, or Chicken Green Curry).
           Served with drinking water.
         customizations:
           - title: 'Food (อาหาร)'
             choices:
-              - title: '(สปาเกตตี้กะเพราไก่+ไข่ออนเซ็น)'
-              - title: '(สปาเกตตี้พริกเผาไก่)'
-              - title: '(สปาเกตตี้แกงเขียวหวานไก่)'
+              - title: 'Chicken Kra Pao Spaghetti with Onsen Egg (สปาเกตตี้กะเพราไก่+ไข่ออนเซ็น)'
+              - title: 'Chicken with Chilli Paste Spaghetti (สปาเกตตี้พริกเผาไก่)'
+              - title: 'Chicken Green Curry Spaghetti (สปาเกตตี้แกงเขียวหวานไก่)'
           - title: 'Spice level (ความเผ็ด)'
             choices:
               - title: 'Level 0 (ระดับ 0)'
@@ -40,17 +40,31 @@ groups:
           Japanese rice bowls.
           Available menus: Pork on Rice, Beef Kalbi, Pork Kalbi.
           Served with soft drink.
+        customizations:
+          - title: 'Food (อาหาร)'
+            choices:
+              - title: 'Stamina Bowl (ข้าวหน้าหมูซอสกระเทียม)'
+                info: Served with Miso Soup
+              - title: 'Beef Kalbi (ชุดเนื้อย่างคาลบิ)'
+                info: Served with Rice and Miso Soup
+          - title: 'Drink (เครื่องดื่ม)'
+            choices:
+              - title: 'Pepsi'
   - title: 'Floor 4: Restaurants'
     allowedChoices: 1
     choices:
       - title: 'Pleun Phung Noodle & More'
         info: |
+          Casual rice and noodle dishes.
+          Available menus:
           Ham or Crispy Pork or Chicken Omelette with Rice,
           Tom Yum Minced Pork Omelette with Rice,
           Tom Yum Goong Omelette with Rice.
           Served with dessert and drink.
         availability: 90
       - title: 'Hua Seng Hong'
+        info: |
+          TK
         availability: 100
       - title: 'Marugame Seimen'
         availability: 80
