@@ -73,7 +73,7 @@
 
     <template id="my-app-component">
       <div class="my-app">
-        <div class="rounded border border-gray-400 max-w-md">
+        <div class="">
           <router-view></router-view>
         </div>
       </div>
@@ -135,57 +135,80 @@
     <!-- ############################################################### -->
 
     <template id="home-route">
-      <div class="p-4">
+      <div class="max-w-md">
         <template v-if="state.foodMenu">
-          <p>
-            We have a lot of food for you to choose! We have partnered with
-            restaurants on floors 4 and 5, and food stalls are available on
-            floor 8.
-          </p>
-          <p class="mt-4">
-            You can pick <strong>one restaurant</strong> <em>or</em>
-            <strong>two food stalls</strong>. We recommend you make your
-            selection early because seatings are limited.
-          </p>
-          <section v-for="group of state.foodMenu.groups" class="mt-4">
-            <h3 class="text-lg flex">
-              <strong class="mr-auto">
-                {{group.title}}
-              </strong>
-              <span>choose {{group.allowedChoices}}</span>
-            </h3>
-            <ul class="rounded border border-gray-400">
-              <li
-                v-for="(choice, index) of group.choices"
-                class="border-gray-400 p-2"
-                :class="{'border-t':index>0}"
-                @click="selectChoice(choice, group)"
-              >
-                <div class="flex">
-                  <div class="flex-none">
-                    <div class="border border-gray-400 w-5 h-5 mr-2" :class="{ 'bg-green-300': isSelected(choice) }"></div>
+          <div class="rounded border border-gray-400 p-4">
+            <p>
+              We have a lot of food for you to choose! We have partnered with
+              restaurants on floors 4 and 5, and food stalls are available on
+              floor 8.
+            </p>
+            <p class="mt-4">
+              You can pick <strong>one restaurant</strong> <em>or</em>
+              <strong>two food stalls</strong>. We recommend you make your
+              selection early because seatings are limited.
+            </p>
+            <section v-for="group of state.foodMenu.groups" class="mt-4">
+              <h3 class="text-lg flex">
+                <strong class="mr-auto">
+                  {{group.title}}
+                </strong>
+                <span>choose {{group.allowedChoices}}</span>
+              </h3>
+              <ul class="rounded border border-gray-400">
+                <li
+                  v-for="(choice, index) of group.choices"
+                  class="border-gray-400 p-2"
+                  :class="{'border-t':index>0}"
+                  @click="selectChoice(choice, group)"
+                >
+                  <div class="flex">
+                    <div class="flex-none">
+                      <div
+                        class="border border-gray-400 w-5 h-5 mr-2"
+                        :class="{ 'bg-green-300': isSelected(choice) }"
+                      ></div>
+                    </div>
+                    <h4 class="flex-auto">
+                      <strong
+                        ><bilingual-text :text="choice.title"></bilingual-text
+                      ></strong>
+                    </h4>
+                    <span class="text-gray-600 whitespace-no-wrap flex-none"
+                      >{{choice.availability}} left</span
+                    >
                   </div>
-                  <h4 class="flex-auto">
-                    <strong
-                      ><bilingual-text :text="choice.title"></bilingual-text
-                    ></strong>
-                  </h4>
-                  <span class="text-gray-600 whitespace-no-wrap flex-none"
-                    >{{choice.availability}} left</span
-                  >
-                </div>
-                <p v-if="choice.info">
-                  <i>{{choice.info}}</i>
-                </p>
-              </li>
-            </ul>
-          </section>
+                  <p v-if="choice.info">
+                    <i>{{choice.info}}</i>
+                  </p>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <div class="rounded border border-gray-400 mt-4 p-4">
+            <p>
+              <strong>Your food selection</strong>
+            </p>
+            <section v-for="selection of state.selected" class="mt-4">
+              <h3 class="text-lg">
+                <strong class="mr-auto">
+                  {{selection.choice.title}}
+                </strong>
+              </h3>
+              <ul v-if="selection.choice.customizations && selection.choice.customizations.length" class="text-gray-600">
+                <li v-for="(customization, customizationIndex) of selection.choice.customizations">
+                  {{customization.title}}:<br>
+                  <span class="text-xl block text-center text-black font-bold">
+                    <bilingual-text :long="true" :text="selection.selections[customizationIndex]"></bilingual-text>
+                  </span>
+                </li>
+              </ul>
+            </section>
+          </div>
         </template>
         <div v-else class="markdown-content">{{ state.message }}</div>
         <template v-if="modal">
-          <div
-            class="fixed w-full h-full top-0 left-0 overflow-y-auto"
-          >
+          <div class="fixed w-full h-full top-0 left-0 overflow-y-auto">
             <div
               class="fixed w-full h-full bg-gray-900 opacity-50"
               @click="modal=null"
@@ -214,7 +237,9 @@
               ></strong>
               <form @submit="submit($event)">
                 <template v-if="modal.choice.customizations">
-                  <div v-for="(customization, customizationIndex) of modal.choice.customizations">
+                  <div
+                    v-for="(customization, customizationIndex) of modal.choice.customizations"
+                  >
                     <h5 class="font-bold">{{customization.title}}</h5>
                     <template
                       v-for="customizationChoice of customization.choices"
@@ -271,21 +296,41 @@
         data() {
           return {
             state: App.state,
-            modal: null,
+            modal: null
           }
         },
         methods: {
           submit(e) {
             e.preventDefault()
             if (!this.state.selected.includes(this.modal)) {
-              if (this.state.selected.length && this.state.selected[0].group !== this.modal.group) {
-                if (!confirm('You can select only one restaurant or two food stalls. Would you like to clear the previous selection?')) {
+              if (
+                this.state.selected.length &&
+                this.state.selected[0].group !== this.modal.group
+              ) {
+                if (
+                  !confirm(
+                    'You can select only one restaurant or two food stalls. Would you like to clear the previous selection?'
+                  )
+                ) {
                   return
                 }
                 this.state.selected = []
-              } else if (this.state.selected.length && this.state.selected.length >= this.state.selected[0].group.allowedChoices) {
-                const limitation = this.state.selected[0].group.allowedChoices === 1 ? 'one restaurant' : 'two food stalls'
-                if (!confirm('You can select only ' + limitation + '. Would you like to clear the previous selection?')) {
+              } else if (
+                this.state.selected.length &&
+                this.state.selected.length >=
+                  this.state.selected[0].group.allowedChoices
+              ) {
+                const limitation =
+                  this.state.selected[0].group.allowedChoices === 1
+                    ? 'one restaurant'
+                    : 'two food stalls'
+                if (
+                  !confirm(
+                    'You can select only ' +
+                      limitation +
+                      '. Would you like to clear the previous selection?'
+                  )
+                ) {
                   return
                 }
                 this.state.selected.shift()
@@ -309,8 +354,11 @@
           validationErrors() {
             if (!this.modal) return ['No modal']
             const { choice } = this.modal
-            const uncustomized = (choice.customizations || []).filter((c, i) => !this.modal.selections[i])
-            if (uncustomized.length) return [`Please select ${uncustomized[0].title}`]
+            const uncustomized = (choice.customizations || []).filter(
+              (c, i) => !this.modal.selections[i]
+            )
+            if (uncustomized.length)
+              return [`Please select ${uncustomized[0].title}`]
             return []
           },
           canSubmit() {
