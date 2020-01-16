@@ -1,6 +1,6 @@
 groups:
   - title: 'Floor 8: Food stalls'
-    allowed: 2
+    allowedChoices: 2
     choices:
       - title: 'Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)'
         availability: 100
@@ -11,7 +11,7 @@ groups:
       - title: 'Sushi (ปลาดิบ)'
         availability: 100
   - title: 'Floor 5: Restaurants'
-    allowed: 1
+    allowedChoices: 1
     choices:
       - title: 'I am Thai Pasta'
         availability: 42
@@ -37,7 +37,7 @@ groups:
         info: |
           Japanese rice bowls.
   - title: 'Floor 4: Restaurants'
-    allowed: 1
+    allowedChoices: 1
     choices:
       - title: 'Pleun Phung'
         availability: 90

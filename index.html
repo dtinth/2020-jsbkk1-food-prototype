@@ -116,7 +116,7 @@
             <ul>
               <li v-for="choice of group.choices">
                 <h4>
-                  {{choice.title}}
+                  {{choice.title}} <small>{{choice.availability}} left</small>
                 </h4>
                 <p v-if="choice.info">
                   {{choice.info}}
@@ -149,11 +149,8 @@
       })
     </script>
     <style>
-      /* GitHub’s README API renders header with `a.anchor` link.
-       * It does not work with Vue Router and so is hidden.
-       * This is just to show the functionality of vuetoy; feel free to remove it when you implement your app. */
-      .markdown-content a.anchor {
-        display: none;
+      small {
+        color: blue;
       }
     </style>
 
