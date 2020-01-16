@@ -105,6 +105,30 @@
 
     <!-- ############################################################### -->
 
+    <template id="bilingual-text-component">
+      <span>
+        {{english}}<span v-if="thai"><br>{{thai}}</span>
+      </span>
+    </template>
+    <script>
+      App.registerComponent('bilingual-text', {
+        props: ['text'],
+        computed: {
+          match() {
+            return String(this.text).match(/^([^]+)\s\(([^]+)\)$/)
+          },
+          english() {
+            return this.match && this.match[1] || String(this.text)
+          },
+          thai() {
+            return this.match && this.match[2] || ''
+          }
+        }
+      })
+    </script>
+
+    <!-- ############################################################### -->
+
     <template id="home-route">
       <div class="p-4">
         <template v-if="state.foodMenu">
@@ -137,7 +161,7 @@
                     </div>
                   </div>
                   <h4 class="flex-auto">
-                    <strong>{{choice.title}}</strong>
+                    <strong><bilingual-text :text="choice.title"></bilingual-text></strong>
                   </h4>
                   <span class="text-gray-600 whitespace-no-wrap flex-none"
                     >{{choice.availability}} left</span
