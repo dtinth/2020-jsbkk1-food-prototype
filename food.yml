@@ -18,6 +18,7 @@ groups:
         info: |
           Thai-style pasta, comfort food restaurant.
           Available menus: Spaghetti (Chicken Kra Pao, Chicken with Chilli Paste, Chicken Green Curry).
+          Served with drinking water.
         customizations:
           - title: 'Food (อาหาร)'
             choices:
@@ -37,10 +38,17 @@ groups:
         availability: 35
         info: |
           Japanese rice bowls.
+          Available menus: Pork on Rice, Beef Kalbi, Pork Kalbi.
+          Served with soft drink.
   - title: 'Floor 4: Restaurants'
     allowedChoices: 1
     choices:
-      - title: 'Pleun Phung'
+      - title: 'Pleun Phung Noodle & More'
+        info: |
+          Ham or Crispy Pork or Chicken Omelette with Rice,
+          Tom Yum Minced Pork Omelette with Rice,
+          Tom Yum Goong Omelette with Rice.
+          Served with dessert and drink.
         availability: 90
       - title: 'Hua Seng Hong'
         availability: 100
