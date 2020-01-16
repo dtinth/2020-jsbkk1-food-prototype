@@ -81,7 +81,7 @@
     <script>
       App.state = {
         foodMenu: null,
-        choices: [],
+        selected: [],
         message: 'Loading'
       }
       App.registerComponent('my-app', {
@@ -159,11 +159,11 @@
                 v-for="(choice, index) of group.choices"
                 class="border-gray-400 p-2"
                 :class="{'border-t':index>0}"
-                @click="selectChoice(choice)"
+                @click="selectChoice(choice, group)"
               >
                 <div class="flex">
                   <div class="flex-none">
-                    <div class="border border-gray-400 w-5 h-5 mr-2"></div>
+                    <div class="border border-gray-400 w-5 h-5 mr-2" :class="{ 'bg-green-300': isSelected(choice) }"></div>
                   </div>
                   <h4 class="flex-auto">
                     <strong
@@ -251,8 +251,10 @@
                     </div>
                   </div>
                   <button
+                    type="submit"
+                    @click="submit($event)"
                     class="block w-full font-bold py-2 px-4 rounded"
-                    disabled="!canSubmit"
+                    :disabled="!canSubmit"
                     :class="!canSubmit ? 'bg-gray-200 text-gray-400 pointer-events-none' : 'bg-blue-500 hover:bg-blue-700 text-white'"
                   >
                     Select this choice
@@ -269,19 +271,38 @@
         data() {
           return {
             state: App.state,
-            modal: null
+            modal: null,
           }
         },
         methods: {
           submit(e) {
             e.preventDefault()
+            if (!this.state.selected.includes(this.modal)) {
+              if (this.state.selected.length && this.state.selected[0].group !== this.modal.group) {
+                if (!confirm('You can select only one restaurant or two food stalls. Would you like to clear the previous selection?')) {
+                  return
+                }
+                this.state.selected = []
+              } else if (this.state.selected.length && this.state.selected.length >= this.state.selected[0].group.allowedChoices) {
+                const limitation = this.state.selected[0].group.allowedChoices === 1 ? 'one restaurant' : 'two food stalls'
+                if (!confirm('You can select only ' + limitation + '. Would you like to clear the previous selection?')) {
+                  return
+                }
+                this.state.selected.shift()
+              }
+              this.state.selected.push(this.modal)
+            }
             this.modal = null
           },
-          selectChoice(choice) {
+          selectChoice(choice, group) {
             this.modal = {
               choice,
+              group,
               selections: Array((choice.customizations || []).length)
             }
+          },
+          isSelected(choice) {
+            return this.state.selected.some(s => s.choice === choice)
           }
         },
         computed: {
