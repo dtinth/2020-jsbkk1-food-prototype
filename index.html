@@ -107,7 +107,12 @@
 
     <template id="bilingual-text-component">
       <span>
-        {{english}}<span v-if="thai"><br v-if="long"><span v-if="!long"> (</span>{{thai}}<span v-if="!long">)</span></span>
+        {{english}}<span v-if="thai"
+          ><br v-if="long" /><span v-if="!long"> (</span>{{thai}}<span
+            v-if="!long"
+            >)</span
+          ></span
+        >
       </span>
     </template>
     <script>
@@ -118,10 +123,10 @@
             return String(this.text).match(/^([^]+)\s\(([^]+)\)$/)
           },
           english() {
-            return this.match && this.match[1] || String(this.text)
+            return (this.match && this.match[1]) || String(this.text)
           },
           thai() {
-            return this.match && this.match[2] || ''
+            return (this.match && this.match[2]) || ''
           }
         }
       })
@@ -133,13 +138,14 @@
       <div class="p-4">
         <template v-if="state.foodMenu">
           <p>
-            We have a lot of food for you to choose!
-            We have partnered with restaurants on floors 4 and 5,
-            and food stalls are available on floor 8.
+            We have a lot of food for you to choose! We have partnered with
+            restaurants on floors 4 and 5, and food stalls are available on
+            floor 8.
           </p>
           <p class="mt-4">
-            You can pick <strong>one restaurant</strong> <em>or</em> <strong>two food stalls</strong>.
-            We recommend you make your selection early because seatings are limited.
+            You can pick <strong>one restaurant</strong> <em>or</em>
+            <strong>two food stalls</strong>. We recommend you make your
+            selection early because seatings are limited.
           </p>
           <section v-for="group of state.foodMenu.groups" class="mt-4">
             <h3 class="text-lg flex">
@@ -153,16 +159,16 @@
                 v-for="(choice, index) of group.choices"
                 class="border-gray-400 p-2"
                 :class="{'border-t':index>0}"
-                @click="currentChoice=choice"
+                @click="modal = { choice: choice, selection: [] }"
               >
                 <div class="flex">
                   <div class="flex-none">
-                    <div class="border border-gray-400 w-5 h-5 mr-2">
-                      
-                    </div>
+                    <div class="border border-gray-400 w-5 h-5 mr-2"></div>
                   </div>
                   <h4 class="flex-auto">
-                    <strong><bilingual-text :text="choice.title"></bilingual-text></strong>
+                    <strong
+                      ><bilingual-text :text="choice.title"></bilingual-text
+                    ></strong>
                   </h4>
                   <span class="text-gray-600 whitespace-no-wrap flex-none"
                     >{{choice.availability}} left</span
@@ -177,37 +183,74 @@
         </template>
         <div v-else class="markdown-content">{{ state.message }}</div>
         <template v-if="modal">
-          <div class="fixed w-full h-full top-0 left-0 flex items-center justify-center">
-            <div class="absolute w-full h-full bg-gray-900 opacity-50" @click="modal=null"></div>
-            <div class="bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto p-5">
-              <div class="absolute top-0 right-0 cursor-pointer flex flex-col items-center mt-4 mr-4 text-white text-sm z-50" @click="modal=null">
-                <svg class="fill-current text-white" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 18 18">
-                  <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+          <div
+            class="fixed w-full h-full top-0 left-0 overflow-y-auto"
+          >
+            <div
+              class="fixed w-full h-full bg-gray-900 opacity-50"
+              @click="modal=null"
+            ></div>
+            <div
+              class="relative bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 p-5 my-8"
+            >
+              <div
+                class="absolute top-0 right-0 cursor-pointer flex flex-col items-center mt-4 mr-4 text-white text-sm z-50"
+                @click="modal=null"
+              >
+                <svg
+                  class="fill-current text-gray-600"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewbox="0 0 18 18"
+                >
+                  <path
+                    d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"
+                  ></path>
                 </svg>
               </div>
-              <form v-if="currentChoice.customizations">
-                <div v-for="customization of currentChoice.customizations">
-                  <h5 class="font-bold">{{customization.title}}</h5>
-                  <template
-                    v-for="customizationChoice of customization.choices"
+              <strong
+                ><bilingual-text :text="modal.choice.title"></bilingual-text
+              ></strong>
+              <form @submit="submit($event)">
+                <template v-if="modal.choice.customizations">
+                  <div v-for="customization of modal.choice.customizations">
+                    <h5 class="font-bold">{{customization.title}}</h5>
+                    <template
+                      v-for="customizationChoice of customization.choices"
+                    >
+                      <div>
+                        <label class="flex">
+                          <input
+                            class="flex-none"
+                            type="radio"
+                            :name="customization.title"
+                            :value="customizationChoice.title"
+                          />
+                          <span>
+                            <bilingual-text
+                              :long="customization.textLength === 'long'"
+                              :text="customizationChoice.title"
+                            ></bilingual-text>
+                            <span
+                              class="text-sm text-gray-600 block"
+                              v-if="customizationChoice.info"
+                              >{{customizationChoice.info}}</span
+                            >
+                          </span>
+                        </label>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+                <div class="mt-4">
+                  <button
+                    class="block w-full font-bold py-2 px-4 rounded"
+                    disabled="!canSubmit"
+                    :class="!canSubmit ? 'bg-gray-200 text-gray-400 pointer-events-none' : 'bg-blue-500 hover:bg-blue-700 text-white'"
                   >
-                    <div>
-                      <label class="flex">
-                        <input
-                          class="flex-none"
-                          type="radio"
-                          :name="customization.title"
-                          :value="customizationChoice.title"
-                        />
-                        <span>
-                          <bilingual-text :long="customization.textLength === 'long'" :text="customizationChoice.title"></bilingual-text>
-                          <span class="text-sm text-gray-600 block" v-if="customizationChoice.info"
-                            >{{customizationChoice.info}}</span
-                          >
-                        </span>
-                      </label>
-                    </div>
-                  </template>
+                    Select this choice
+                  </button>
                 </div>
               </form>
             </div>
@@ -220,12 +263,17 @@
         data() {
           return {
             state: App.state,
-            currentChoice: null,
+            modal: null
+          }
+        },
+        methods: {
+          submit(e) {
+            e.preventDefault()
           }
         },
         computed: {
-          modal() {
-            return !!this.currentChoice
+          canSubmit() {
+            return false
           }
         }
       })
