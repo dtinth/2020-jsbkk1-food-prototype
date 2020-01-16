@@ -29,7 +29,7 @@
 
     <!-- Application shell with loading indicator -->
     <div id="main">
-      <h1>vuetoy</h1>
+      <h1>Food menu</h1>
 
       <!-- Loading indicator -->
       <div v-if="false">
@@ -68,37 +68,35 @@
 
     <template id="my-app-component">
       <div class="my-app">
-        <p class="nav">
-          <router-link to="/">Home page</router-link>
-          <router-link to="/usage">Usage</router-link>
-          <router-link to="/foo">Go to Foo</router-link>
-          <router-link to="/bar">Go to Bar</router-link>
-        </p>
         <div class="contents">
           <router-view></router-view>
         </div>
       </div>
     </template>
     <script>
+      App.state = {
+        foodMenu: null,
+        message: 'Loading'
+      }
       App.registerComponent('my-app', {
         data() {
-          return { count: 0 }
+          return { state: App.state }
+        },
+        async mounted() {
+          try {
+            const response = await fetch('food.yml')
+            const responseText = await response.text()
+            this.state.foodMenu = jsyaml.safeLoad(responseText)
+            this.state.message = 'OK loaded'
+          } catch (e) {
+            this.state.message =
+              'Failed to load project information (check console log)'
+            console.error(e)
+          }
         }
       })
     </script>
     <style>
-      /* We are following `rscss` convention here: https://rscss.io/ */
-      .my-app > .nav a {
-        color: #039;
-        margin-right: 1em;
-        text-decoration: none;
-      }
-      .my-app > .nav a:hover {
-        color: #48f;
-      }
-      .my-app > .nav a.router-link-exact-active {
-        font-weight: bold;
-      }
       .my-app > .contents {
         border: 1px solid #ccc;
         padding: 8px;
@@ -109,28 +107,44 @@
     <!-- ############################################################### -->
 
     <template id="home-route">
-      <div class="markdown-content" v-html="contents"></div>
+      <div>
+        <template v-if="state.foodMenu">
+          <section v-for="group of state.foodMenu.groups">
+            <h3>
+              {{group.title}} <small>choose {{group.allowedChoices}}</small>
+            </h3>
+            <ul>
+              <li v-for="choice of group.choices">
+                <h4>
+                  {{choice.title}}
+                </h4>
+                <p v-if="choice.info">
+                  {{choice.info}}
+                </p>
+                <form style="border: 1px solid #eca" v-if="choice.customizations">
+                  <div v-for="customization of choice.customizations">
+                    <h5>{{customization.title}}</h5>
+                    <template v-for="customizationChoice of customization.choices">
+                      <div>
+                        <label>
+                          <input type="radio" :name="customization.title" :value="customizationChoice.title">
+                          {{customizationChoice.title}}
+                        </label>
+                      </div>
+                    </template>
+                  </div>
+                </form>
+              </li>
+            </ul>
+          </section>
+        </template>
+        <div v-else class="markdown-content">{{ state.message }}</div>
+      </div>
     </template>
     <script>
       App.registerRoute('home', '/', {
         data() {
-          return { contents: 'Loading information...' }
-        },
-        async mounted() {
-          try {
-            const response = await fetch(
-              'https://api.github.com/repos/dtinth/vuetoy/readme',
-              {
-                headers: { Accept: 'application/vnd.github.v3.html' }
-              }
-            )
-            const responseText = await response.text()
-            this.contents = 'About this project:' + responseText
-          } catch (e) {
-            this.contents =
-              'Failed to load project information (check console log)'
-            console.error(e)
-          }
+          return { state: App.state }
         }
       })
     </script>
