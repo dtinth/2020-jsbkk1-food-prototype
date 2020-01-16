@@ -81,6 +81,7 @@
     <script>
       App.state = {
         foodMenu: null,
+        choices: [],
         message: 'Loading'
       }
       App.registerComponent('my-app', {
@@ -120,12 +121,19 @@
                 class="border-gray-400 p-2"
                 :class="{'border-t':index>0}"
               >
-                <h4 class="flex">
-                  <strong class="mr-auto">{{choice.title}}</strong>
-                  <span class="text-gray-600 whitespace-no-wrap"
+                <div class="flex">
+                  <div class="flex-none">
+                    <div class="border border-gray-400 w-5 h-5 mr-2">
+                      
+                    </div>
+                  </div>
+                  <h4 class="flex-auto">
+                    <strong>{{choice.title}}</strong>
+                  </h4>
+                  <span class="text-gray-600 whitespace-no-wrap flex-none"
                     >{{choice.availability}} left</span
                   >
-                </h4>
+                </div>
                 <p v-if="choice.info">
                   <i>{{choice.info}}</i>
                 </p>
@@ -167,7 +175,9 @@
     <script>
       App.registerRoute('home', '/', {
         data() {
-          return { state: App.state }
+          return {
+            state: App.state,
+          }
         }
       })
     </script>

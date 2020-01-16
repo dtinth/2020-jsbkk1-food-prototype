@@ -4,12 +4,20 @@ groups:
     choices:
       - title: 'Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)'
         availability: 100
+        info: |
+          TODO
       - title: 'Hong Kong Red Pork Noodle (บะหมี่หมูแดงฮ่องกง)'
         availability: 100
+        info: |
+          TODO
       - title: 'Pasta (พาสต้า)'
         availability: 100
+        info: |
+          TODO
       - title: 'Sushi (ปลาดิบ)'
         availability: 100
+        info: |
+          TODO
   - title: 'Floor 5: Restaurants'
     allowedChoices: 1
     choices:
@@ -63,14 +71,22 @@ groups:
           Served with dessert and drink.
         availability: 90
       - title: 'Hua Seng Hong'
-        info: |
-          TK
         availability: 100
+        info: |
+          TODO
       - title: 'Marugame Seimen'
         availability: 80
+        info: |
+          TODO
       - title: 'Karayama'
         availability: 50
+        info: |
+          TODO
       - title: 'Sushi Den'
         availability: 49
+        info: |
+          TODO
       - title: 'Hong Kong Noodle'
         availability: 30
+        info: |
+          TODO
