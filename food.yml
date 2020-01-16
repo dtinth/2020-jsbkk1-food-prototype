@@ -17,6 +17,7 @@ groups:
         availability: 42
         info: |
           Thai-style pasta, comfort food restaurant.
+          Available menus: Spaghetti (Chicken Kra Pao, Chicken with Chilli Paste, Chicken Green Curry).
         customizations:
           - title: 'Food (อาหาร)'
             choices:
