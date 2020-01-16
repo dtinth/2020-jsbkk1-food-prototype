@@ -29,17 +29,20 @@ groups:
           Served with drinking water.
         customizations:
           - title: 'Food (อาหาร)'
+            textLength: long
             choices:
               - title: 'Chicken Kra Pao Spaghetti with Onsen Egg (สปาเกตตี้กะเพราไก่+ไข่ออนเซ็น)'
               - title: 'Chicken with Chilli Paste Spaghetti (สปาเกตตี้พริกเผาไก่)'
               - title: 'Chicken Green Curry Spaghetti (สปาเกตตี้แกงเขียวหวานไก่)'
           - title: 'Spice level (ความเผ็ด)'
+            textLength: short
             choices:
               - title: 'Level 0 (ระดับ 0)'
               - title: 'Level 1 (ระดับ 1)'
               - title: 'Level 2 (ระดับ 2)'
               - title: 'Level 3 (ระดับ 3)'
           - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
             choices:
               - title: 'Drinking water (น้ำดื่ม)'
       - title: 'Yoshinoya'
@@ -50,12 +53,14 @@ groups:
           Served with soft drink.
         customizations:
           - title: 'Food (อาหาร)'
+            textLength: long
             choices:
               - title: 'Stamina Bowl (ข้าวหน้าหมูซอสกระเทียม)'
                 info: Pork Rice Bowl, Served with Miso Soup
               - title: 'Beef Kalbi (ชุดเนื้อย่างคาลบิ)'
                 info: Served with Rice and Miso Soup
           - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
             choices:
               - title: 'Pepsi'
               # - title: 'Drinking water (น้ำดื่ม)' # TODO: Available?
@@ -73,18 +78,21 @@ groups:
         availability: 90
         customizations:
           - title: 'Food (อาหาร)'
+            textLength: long
             choices:
               - title: 'Crispy Pork Omelette with Ham and Rice (ข้าวไข่ข้นแฮม+หมูทอด)'
               - title: 'Crispy Chicken Omelette with Ham and Rice (ข้าวไข่ข้นแฮม+ไก่ทอด)'
               - title: 'Tom Yum Minced Pork Omelette with Rice (ข้าวไข่ข้นต้มยำหมูสับ)'
               - title: 'Tom Yum Goong (Shrimp) Omelette with Rice (ข้าวไข่ข้นต้มยำกุ้ง)'
           - title: 'Dessert (ของหวาน)'
+            textLength: long
             choices:
               - title: 'Shaved Ice Topped with Sweet Ovaltine (จ้ำบ๊ะโอวัลติน)'
               - title: 'Bua Loi Topped with Coconut Milk Ice Cream (บัวลอยไอศกรีมกะทิสด)'
               - title: 'Ice Pah Pleun (ไอซ์พาเพลิน)'
               - title: 'Rainbow Snowflakes with Thai Sweets (จ้ำบ๊ะสายรุ้ง)'
           - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
             choices:
               - title: 'Chrysanthemum (เก๊กฮวย)'
               - title: 'Jasmine Green Tea (ชาเขียวมะลิ)'
