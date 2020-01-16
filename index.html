@@ -195,11 +195,19 @@
                   {{selection.choice.title}}
                 </strong>
               </h3>
-              <ul v-if="selection.choice.customizations && selection.choice.customizations.length" class="text-gray-600">
-                <li v-for="(customization, customizationIndex) of selection.choice.customizations">
-                  {{customization.title}}:<br>
+              <ul
+                v-if="selection.choice.customizations && selection.choice.customizations.length"
+                class="text-gray-600"
+              >
+                <li
+                  v-for="(customization, customizationIndex) of selection.choice.customizations"
+                >
+                  {{customization.title}}:<br />
                   <span class="text-xl block text-center text-black font-bold">
-                    <bilingual-text :long="true" :text="selection.selections[customizationIndex]"></bilingual-text>
+                    <bilingual-text
+                      :long="true"
+                      :text="selection.selections[customizationIndex]"
+                    ></bilingual-text>
                   </span>
                 </li>
               </ul>
@@ -372,46 +380,6 @@
         color: blue;
       }
     </style>
-
-    <!-- ############################################################### -->
-
-    <template id="usage-route">
-      <div>
-        <strong>How to use this?</strong>
-        <p>
-          All of this starter app’s code lives in this
-          <code>index.html</code> file, so go ahead and copy this page’s source
-          code into a new HTML file.
-        </p>
-        <p>
-          You can also
-          <a href="https://glitch.com/edit/#!/remix/vuetoy"
-            >remix this project on Glitch</a
-          >
-        </p>
-      </div>
-    </template>
-    <script>
-      App.registerRoute('usage', '/usage', {})
-    </script>
-
-    <!-- ############################################################### -->
-
-    <template id="foo-route">
-      <div>This is Foo</div>
-    </template>
-    <script>
-      App.registerRoute('foo', '/foo', {})
-    </script>
-
-    <!-- ############################################################### -->
-
-    <template id="bar-route">
-      <div>This is Bar</div>
-    </template>
-    <script>
-      App.registerRoute('bar', '/bar', {})
-    </script>
 
     <!-- ############################################################### -->
 
