@@ -1,0 +1,53 @@
+groups:
+  - title: 'Floor 8: Food stalls'
+    allowed: 2
+    choices:
+      - title: 'Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)'
+        availability: 100
+      - title: 'Hong Kong Red Pork Noodle (บะหมี่หมูแดงฮ่องกง)'
+        availability: 100
+      - title: 'Pasta (พาสต้า)'
+        availability: 100
+      - title: 'Sushi (ปลาดิบ)'
+        availability: 100
+  - title: 'Floor 5: Restaurants'
+    allowed: 1
+    choices:
+      - title: 'I am Thai Pasta'
+        availability: 42
+        info: |
+          Thai-style pasta, comfort food restaurant.
+        customizations:
+          - title: 'Food (อาหาร)'
+            choices:
+              - title: '(สปาเกตตี้กะเพราไก่+ไข่ออนเซ็น)'
+              - title: '(สปาเกตตี้พริกเผาไก่)'
+              - title: '(สปาเกตตี้แกงเขียวหวานไก่)'
+          - title: 'Spice level (ความเผ็ด)'
+            choices:
+              - title: 'Level 0 (ระดับ 0)'
+              - title: 'Level 1 (ระดับ 1)'
+              - title: 'Level 2 (ระดับ 2)'
+              - title: 'Level 3 (ระดับ 3)'
+          - title: 'Drink (เครื่องดื่ม)'
+            choices:
+              - title: 'Drinking water (น้ำดื่ม)'
+      - title: 'Yoshinoya'
+        availability: 35
+        info: |
+          Japanese rice bowls.
+  - title: 'Floor 4: Restaurants'
+    allowed: 1
+    choices:
+      - title: 'Pleun Phung'
+        availability: 90
+      - title: 'Hua Seng Hong'
+        availability: 100
+      - title: 'Marugame Seimen'
+        availability: 80
+      - title: 'Karayama'
+        availability: 50
+      - title: 'Sushi Den'
+        availability: 49
+      - title: 'Hong Kong Noodle'
+        availability: 30
