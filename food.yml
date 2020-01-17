@@ -64,6 +64,8 @@ groups:
             choices:
               - title: 'Pepsi'
               # - title: 'Drinking water (น้ำดื่ม)' # TODO: Available?
+      - title: 'Kuek Kak by Doodee (คึกคัก โดย ดู๋ดี๋สยาม)'
+        availability: 70
   - title: 'Floor 4: Restaurants'
     allowedChoices: 1
     choices:
