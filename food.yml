@@ -67,6 +67,23 @@ groups:
               - title: 'Soft drink'
       - title: 'Kuek Kak by Doodee (คึกคัก โดย ดู๋ดี๋สยาม)'
         availability: 70
+        customizations:
+          - title: 'Food (อาหาร)'
+            textLength: long
+            choices:
+              - title: 'Pork Tom Yum Noodle (ก๋วยเตี๋ยวหมูต้มยำ)'
+              - title: 'Seafood Tom Yum Noodle (ข้าวผัดต้มยำทะเล)'
+              - title: 'Egg Noodles with Egg (บะหมี่หน้าไข่กลม)'
+          - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
+            choices:
+              - title: 'Water + Ice (น้ำดื่ม + น้ำแข็งเปล่า)'
+          - title: 'Dessert (ของหวาน)'
+            textLength: long
+            choices:
+              - title: 'Grass Jelly with Milk (เฉาก๊วยนมสด)'
+              - title: 'Grass Jelly with Red Syrup (เฉาก๊วยน้ำแดง)'
+              - title: 'Grass Jelly with Syrup (เฉาก๊วยน้ำเชื่อม)'
   - title: 'Floor 4: Restaurants'
     allowedChoices: 1
     choices:
@@ -109,19 +126,18 @@ groups:
             choices:
               - title: 'Crab Fried Rice (ข้าวผัดปู)'
               - title: 'Rice with Stir-Fried Crab with Curry (ข้าวหน้าเนื้อปูผัดผงกะหรี่)'
-              - title: ' (ข้าวผัดกระเพราหมูสับ)'
-              - title: ' (ข้าวหมูแดงหมูกรอบครบเครื่อง)'
-          - title: 'Dessert (ของหวาน)'
-            textLength: short
-            choices:
-              - title: ' ()'
-              - title: ' ()'
+              - title: 'Rice with Minced Pork Kra Pao (ข้าวผัดกระเพราหมูสับ)'
+              - title: 'Rice with Roasted Pork and Crispy Pork (ข้าวหมูแดงหมูกรอบครบเครื่อง)'
           - title: 'Drink (เครื่องดื่ม)'
             textLength: short
             choices:
-              - title: ' ()'
-              - title: ' ()'
-        
+              - title: 'Chrysanthemum (เก๊กฮวย)'
+              - title: 'Chinese Tea (ชาจีน)'
+          - title: 'Dessert (ของหวาน)'
+            textLength: short
+            choices:
+              - title: 'Sago with Cantaloupe (สาคูแคนตาลูป)'
+              - title: 'Milk Custard with Fruit Salad (เต้าฮวยฟรุ๊ตสลัด)'
       - title: 'Marugame Seimen'
         availability: 80
         info: |
