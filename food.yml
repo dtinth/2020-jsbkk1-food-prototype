@@ -24,9 +24,9 @@ groups:
       - title: 'I am Thai Pasta'
         availability: 42
         info: |
-          Thai-style pasta, comfort food restaurant.
-          Available menus: Spaghetti (Chicken Kra Pao, Chicken with Chilli Paste, or Chicken Green Curry).
-          Served with drinking water.
+          - Chicken Kra Pao Spaghetti
+          - Chicken with Chilli Paste
+          - Chicken Green Curry
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -48,9 +48,9 @@ groups:
       - title: 'Yoshinoya'
         availability: 35
         info: |
-          Japanese rice bowls.
-          Available menus: Pork on Rice, Beef Kalbi, Pork Kalbi.
-          Served with soft drink.
+          - Stamina Bowl
+          - Beef Kalbi Set
+          - Pork Kalbi Set
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -66,13 +66,17 @@ groups:
             choices:
               - title: 'Soft drink'
       - title: 'Kuek Kak by Doodee (คึกคัก โดย ดู๋ดี๋สยาม)'
+        info: |
+          - Pork Tom Yum Noodle
+          - Seafood Tom Yum Fried Rice
+          - Egg Noodles with Egg
         availability: 70
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
             choices:
               - title: 'Pork Tom Yum Noodle (ก๋วยเตี๋ยวหมูต้มยำ)'
-              - title: 'Seafood Tom Yum Noodle (ข้าวผัดต้มยำทะเล)'
+              - title: 'Seafood Tom Yum Fried Rice (ข้าวผัดต้มยำทะเล)'
               - title: 'Egg Noodles with Egg (บะหมี่หน้าไข่กลม)'
           - title: 'Drink (เครื่องดื่ม)'
             textLength: short
@@ -89,12 +93,9 @@ groups:
     choices:
       - title: 'เพลินพุง Noodle & More'
         info: |
-          Casual rice and noodle dishes.
-          Available menus:
-          Crispy Pork or Chicken Omelette with Ham and Rice,
-          Tom Yum Minced Pork Omelette with Rice, or
-          Tom Yum Goong (Shrimp) Omelette with Rice.
-          Served with dessert and drink.
+          - Crispy Pork / Chicken Omelette with Ham and Rice
+          - Tom Yum Minced Pork Omelette with Rice
+          - Tom Yum Goong (Shrimp) Omelette with Rice
         availability: 90
         customizations:
           - title: 'Food (อาหาร)'
@@ -119,7 +120,10 @@ groups:
       - title: 'Hua Seng Hong'
         availability: 100
         info: |
-          TODO
+          - Crab Fried Rice
+          - Rice with Stir-Fried Crab with Curry
+          - Rice with Minced Pork Kra Pao
+          - Rice with Roasted Pork and Crispy Pork
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -141,7 +145,10 @@ groups:
       - title: 'Marugame Seimen'
         availability: 80
         info: |
-          TODO
+          - Fried Chicken with Kimchi Set
+          - Ebi (Shrimp) Tendon
+          - Spicy Chashu Udon
+          - Seafood Tom Yum Udon
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -158,7 +165,7 @@ groups:
       - title: 'Karayama'
         availability: 50
         info: |
-          TODO
+          - Fried Chicken with Kimchi Set
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -173,7 +180,8 @@ groups:
       - title: 'Sushi Den'
         availability: 49
         info: |
-          TODO
+          - Tori Katsu with Cheese Set
+          - Saba Teriyaki / Shio Set
         customizations:
           - title: 'Food (อาหาร)'
             textLength: long
@@ -188,4 +196,25 @@ groups:
       - title: 'Hong Kong Noodle'
         availability: 30
         info: |
-          TODO
+          - Rice with Laab and Spicy Chicken
+          - Egg Noodle with Spicy Chicken
+          - Green Noodle with Roasted Duck
+          - Egg Noodle with Honey Roasted Pork
+          - Egg Noodle with Chicken and Mala Sauce
+        customizations:
+          - title: 'Food (อาหาร)'
+            textLength: long
+            choices:
+              - title: 'Rice with Laab and Spicy Chicken + Mushroom Wonton (ข้าวลาบไก่แซ่บ + เกี๊ยวเห็ดหอม)'
+              - title: 'Egg Noodle with Spicy Chicken + Mushroom Wonton (บะหมี่ไก่ย่างซี๊ด + เกี๊ยวเห็ดหอม)'
+              - title: 'Green Noodle with Roasted Duck + Mushroom Wonton (บะหมี่หยกเป็ดย่าง + เกี๊ยวเห็ดหอม)'
+              - title: 'Egg Noodle with Honey Roasted Pork + Mushroom Wonton (บะหมี่หมูแดงน้ำผึ้ง + เกี๊ยวเห็ดหอม)'
+              - title: 'Egg Noodle with Chicken and Mala Sauce + Mushroom Wonton (บะหมี่ไก่ย่างซอสหม่าล่า + เกี๊ยวเห็ดหอม)'
+          - title: 'Side-dish (เครื่องเคียง)'
+            textLength: short
+            choices:
+              - title: 'Spare Ribs with Mushroom Soup (ซุปซี่โครงเห็ดหอม)'
+          - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
+            choices:
+              - title: 'Water (น้ำเปล่า)'
