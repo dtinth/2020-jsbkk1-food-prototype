@@ -2,22 +2,24 @@ groups:
   - title: 'Floor 8: Food stalls'
     allowedChoices: 2
     choices:
-      - title: 'Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)'
-        availability: 100
+      - title: 'Choose 2 from our food stalls'
+        availability: 200
         info: |
-          TODO
-      - title: 'Hong Kong Red Pork Noodle (บะหมี่หมูแดงฮ่องกง)'
-        availability: 100
-        info: |
-          TODO
-      - title: 'Pasta (พาสต้า)'
-        availability: 100
-        info: |
-          TODO
-      - title: 'Sushi (ปลาดิบ)'
-        availability: 100
-        info: |
-          TODO
+          - Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)
+          - Hong Kong Red Pork Noodle (บะหมี่หมูแดงฮ่องกง)
+          - Pasta (พาสต้า)
+          - Sushi (ปลาดิบ)
+        customizations:
+          - title: 'Food (อาหาร)'
+            choices:
+              - title: 'Pad Thai with Fresh Shrimp (ผัดไทยกุ้งใหญ่สด)'
+                availability: 100
+              - title: 'Hong Kong Red Pork Noodle (บะหมี่หมูแดงฮ่องกง)'
+                availability: 100
+              - title: 'Pasta (พาสต้า)'
+                availability: 100
+              - title: 'Sushi (ปลาดิบ)'
+                availability: 100
   - title: 'Floor 5: Restaurants'
     allowedChoices: 1
     choices:
