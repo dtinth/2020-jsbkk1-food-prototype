@@ -142,14 +142,49 @@ groups:
         availability: 80
         info: |
           TODO
+        customizations:
+          - title: 'Food (อาหาร)'
+            textLength: long
+            choices:
+              - title: 'Fried Chicken with Kimchi Set (ข้าวไก่ทอดกิมจิกระทะร้อน)'
+              - title: 'Ebi (Shrimp) Tendon (ข้าวหน้ากุ้งไข่ข้น)'
+              - title: 'Spicy Chashu Udon (อุด้งซาชูสไปซี่)'
+              - title: 'Seafood Tom Yum Udon (อุด้งต้มยำทะเล)'
+          - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
+            choices:
+              - title: 'Est Cola (เอสโคล่า)'
+              - title: 'Water (น้ำเปล่า)'
       - title: 'Karayama'
         availability: 50
         info: |
           TODO
+        customizations:
+          - title: 'Food (อาหาร)'
+            textLength: long
+            choices:
+              - title: 'Fried Chicken with Kimchi Set (ข้าวไก่ทอดกิมจิกระทะร้อน)'
+          - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
+            choices:
+              - title: 'Hot Green Tea (ชาเขียวร้อน)'
+              - title: 'Iced Green Tea (ชาเขียวเย็น)'
+              - title: 'Iced Lemon Tea (ชามะนาว)'
       - title: 'Sushi Den'
         availability: 49
         info: |
           TODO
+        customizations:
+          - title: 'Food (อาหาร)'
+            textLength: long
+            choices:
+              - title: 'Tori Katsu with Cheese Set (ชุดไก่ทอดคัดสึใส่ชีส)'
+              - title: 'Saba Teriyaki Set (ชุดปลาซาบะย่างเทอริยากิ)'
+              - title: 'Saba Shio Set (ชุดปลาซาบะย่างเกลือ)'
+          - title: 'Drink (เครื่องดื่ม)'
+            textLength: short
+            choices:
+              - title: 'Water (น้ำเปล่า)'
       - title: 'Hong Kong Noodle'
         availability: 30
         info: |
