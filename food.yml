@@ -83,7 +83,7 @@ groups:
               - id: BFK
                 title: 'Beef Kalbi (ชุดเนื้อย่างคาลบิ)'
                 info: Served with Rice and Miso Soup
-              - if: PRK
+              - id: PRK
                 title: 'Pork Kalbi (ชุดหมูย่างคาลบิ)'
                 info: Served with Rice and Miso Soup
           - id: Drink
@@ -210,39 +210,53 @@ groups:
         title: 'Marugame Seimen'
         availability: 80
         info: |
-          - Fried Chicken with Kimchi Set
+          - Teriyaki Chicken Bento Set
           - Ebi (Shrimp) Tendon
           - Spicy Chashu Udon
           - Seafood Tom Yum Udon
         customizations:
-          - title: 'Food (อาหาร)'
+          - id: Food
+            title: 'Food (อาหาร)'
             textLength: long
             choices:
-              - title: 'Fried Chicken with Kimchi Set (ข้าวไก่ทอดกิมจิกระทะร้อน)'
-              - title: 'Ebi (Shrimp) Tendon (ข้าวหน้ากุ้งไข่ข้น)'
-              - title: 'Spicy Chashu Udon (อุด้งซาชูสไปซี่)'
-              - title: 'Seafood Tom Yum Udon (อุด้งต้มยำทะเล)'
-          - title: 'Drink (เครื่องดื่ม)'
+              - id: CBN
+                title: 'Teriyaki Chicken Bento Set (ชุดเบนโตะไก่เทอริยากิ)'
+              - id: EBT
+                title: 'Ebi (Shrimp) Tendon (ข้าวหน้ากุ้งไข่ข้น)'
+              - id: SCU
+                title: 'Spicy Chashu Udon (อุด้งซาชูสไปซี่)'
+              - id: TYU
+                title: 'Seafood Tom Yum Udon (อุด้งต้มยำทะเล)'
+          - id: Drink
+            title: 'Drink (เครื่องดื่ม)'
             textLength: short
             choices:
-              - title: 'Est Cola (เอสโคล่า)'
-              - title: 'Water (น้ำเปล่า)'
+              - id: EST
+                title: 'Est Cola (เอสโคล่า)'
+              - id: WTR
+                title: 'Water (น้ำเปล่า)'
       - id: Karayama
         title: 'Karayama'
         availability: 50
         info: |
           - Fried Chicken with Kimchi Set
         customizations:
-          - title: 'Food (อาหาร)'
+          - id: Food
+            title: 'Food (อาหาร)'
             textLength: long
             choices:
-              - title: 'Fried Chicken with Kimchi Set (ข้าวไก่ทอดกิมจิกระทะร้อน)'
-          - title: 'Drink (เครื่องดื่ม)'
+              - id: CHK
+                title: 'Fried Chicken with Kimchi Set (ข้าวไก่ทอดกิมจิกระทะร้อน)'
+          - id: Drink
+            title: 'Drink (เครื่องดื่ม)'
             textLength: short
             choices:
-              - title: 'Hot Green Tea (ชาเขียวร้อน)'
-              - title: 'Iced Green Tea (ชาเขียวเย็น)'
-              - title: 'Iced Lemon Tea (ชามะนาว)'
+              - id: HGT
+                title: 'Hot Green Tea (ชาเขียวร้อน)'
+              - id: IGT
+                title: 'Iced Green Tea (ชาเขียวเย็น)'
+              - id: LMT
+                title: 'Iced Lemon Tea (ชามะนาว)'
       - id: SushiDen
         title: 'Sushi Den'
         availability: 49
@@ -250,16 +264,22 @@ groups:
           - Tori Katsu with Cheese Set
           - Saba Teriyaki / Shio Set
         customizations:
-          - title: 'Food (อาหาร)'
+          - id: Food
+            title: 'Food (อาหาร)'
             textLength: long
             choices:
-              - title: 'Tori Katsu with Cheese Set (ชุดไก่ทอดคัดสึใส่ชีส)'
-              - title: 'Saba Teriyaki Set (ชุดปลาซาบะย่างเทอริยากิ)'
-              - title: 'Saba Shio Set (ชุดปลาซาบะย่างเกลือ)'
-          - title: 'Drink (เครื่องดื่ม)'
+              - id: TKC
+                title: 'Tori Katsu with Cheese Set (ชุดไก่ทอดคัดสึใส่ชีส)'
+              - id: STS
+                title: 'Saba Teriyaki Set (ชุดปลาซาบะย่างเทอริยากิ)'
+              - id: SSS
+                title: 'Saba Shio Set (ชุดปลาซาบะย่างเกลือ)'
+          - id: Drink
+            title: 'Drink (เครื่องดื่ม)'
             textLength: short
             choices:
-              - title: 'Water (น้ำเปล่า)'
+              - id: WTR
+                title: 'Water (น้ำเปล่า)'
       - id: HongKongNoodle
         title: 'Hong Kong Noodle'
         availability: 30
@@ -270,19 +290,29 @@ groups:
           - Egg Noodle with Honey Roasted Pork
           - Egg Noodle with Chicken and Mala Sauce
         customizations:
-          - title: 'Food (อาหาร)'
+          - id: Food
+            title: 'Food (อาหาร)'
             textLength: long
             choices:
-              - title: 'Rice with Laab and Spicy Chicken + Mushroom Wonton (ข้าวลาบไก่แซ่บ + เกี๊ยวเห็ดหอม)'
-              - title: 'Egg Noodle with Spicy Chicken + Mushroom Wonton (บะหมี่ไก่ย่างซี๊ด + เกี๊ยวเห็ดหอม)'
-              - title: 'Green Noodle with Roasted Duck + Mushroom Wonton (บะหมี่หยกเป็ดย่าง + เกี๊ยวเห็ดหอม)'
-              - title: 'Egg Noodle with Honey Roasted Pork + Mushroom Wonton (บะหมี่หมูแดงน้ำผึ้ง + เกี๊ยวเห็ดหอม)'
-              - title: 'Egg Noodle with Chicken and Mala Sauce + Mushroom Wonton (บะหมี่ไก่ย่างซอสหม่าล่า + เกี๊ยวเห็ดหอม)'
-          - title: 'Side-dish (เครื่องเคียง)'
+              - id: LSC
+                title: 'Rice with Laab and Spicy Chicken + Mushroom Wonton (ข้าวลาบไก่แซ่บ + เกี๊ยวเห็ดหอม)'
+              - id: ESC
+                title: 'Egg Noodle with Spicy Chicken + Mushroom Wonton (บะหมี่ไก่ย่างซี๊ด + เกี๊ยวเห็ดหอม)'
+              - id: GDK
+                title: 'Green Noodle with Roasted Duck + Mushroom Wonton (บะหมี่หยกเป็ดย่าง + เกี๊ยวเห็ดหอม)'
+              - id: EPK
+                title: 'Egg Noodle with Honey Roasted Pork + Mushroom Wonton (บะหมี่หมูแดงน้ำผึ้ง + เกี๊ยวเห็ดหอม)'
+              - id: ECM
+                title: 'Egg Noodle with Chicken and Mala Sauce + Mushroom Wonton (บะหมี่ไก่ย่างซอสหม่าล่า + เกี๊ยวเห็ดหอม)'
+          - id: Side
+            title: 'Side-dish (เครื่องเคียง)'
             textLength: short
             choices:
-              - title: 'Spare Ribs with Mushroom Soup (ซุปซี่โครงเห็ดหอม)'
-          - title: 'Drink (เครื่องดื่ม)'
+              - id: SRM
+                title: 'Spare Ribs with Mushroom Soup (ซุปซี่โครงเห็ดหอม)'
+          - id: Drink
+            title: 'Drink (เครื่องดื่ม)'
             textLength: short
             choices:
-              - title: 'Water (น้ำเปล่า)'
+              - id: WTR
+                title: 'Water (น้ำเปล่า)'
